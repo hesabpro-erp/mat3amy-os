@@ -3308,3 +3308,49 @@ table.data td.inline-actions {
 .notice { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #f0d9a8; background: #fdf8ec; border-radius: 12px; font-size: 14px; }
 html[dir='ltr'] .i-fwd { transform: scaleX(-1); }
 html[dir='rtl'] .i-back { transform: scaleX(-1); }
+
+/* layout-fix: stacked tables fit their card and collapse at tablet width */
+@media (max-width: 900px) {
+  .table-wrap { overflow-x: visible; }
+  table.data,
+  table.data tbody,
+  table.data tr,
+  table.data td { display: block;
+    width: 100%; }
+  table.data thead { display: none; }
+  table.data tr { border: 1px solid var(--line, #e6e2dc);
+    border-radius: 12px;
+    background: #fff;
+    padding: 6px 12px;
+    margin-bottom: 10px; }
+  table.data td { display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border: 0;
+    border-bottom: 1px solid #f2efea;
+    text-align: end; }
+  table.data tr td:last-child { border-bottom: 0; }
+  table.data td::before { content: attr(data-label);
+    color: var(--muted, #6b6660);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: start;
+    flex: 0 0 auto; }
+  table.data td:empty { display: none; }
+  table.data tr { width: auto; }
+  table.data tr { width: auto; }
+  table.data tr td:last-child { width: auto; }
+}
+
+/* layout-fix: desktop tables fit their card instead of scrolling inside it */
+@media (min-width: 901px) {
+  .table-wrap table, .table-wrap table.data, .table-wrap table.table, .table-wrap .data { min-width: 0; width: 100%; }
+  .table-wrap table th, .table-wrap table td,
+  .table-wrap table.data th, .table-wrap table.data td,
+  .table-wrap table.table th, .table-wrap table.table td { white-space: normal; }
+  .table-wrap th.money, .table-wrap td.money, .table-wrap .money, .table-wrap .nowrap,
+  .table-wrap table.data th.money, .table-wrap table.data td.money { white-space: nowrap; }
+  .table-wrap .cell-strong, .table-wrap table.data .cell-strong { min-width: 0; }
+}
